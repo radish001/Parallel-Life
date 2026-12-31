@@ -1,0 +1,10 @@
+# 独立安装依赖，不自动启动服务、复制存档或共享 Cocos 缓存。
+scripts:
+  setup: |
+    #!/usr/bin/env bash
+    if ! node -e 'process.exit(process.versions.node.startsWith("24.") ? 0 : 1)' && [ -x /usr/local/bin/node ]; then
+      export PATH="/usr/local/bin:$PATH"
+    fi
+    node -e 'if (!process.versions.node.startsWith("24.")) throw Error("Use Node.js 24 (see .nvmrc)")'
+    npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+setupAgentStartupPolicy: wait-for-setup

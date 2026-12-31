@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+.env*
+*.log
+client/build/
+client/library/
+client/local/
+client/temp/
+client/profiles/
+client/native/
+client/.vscode/

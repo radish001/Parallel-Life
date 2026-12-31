@@ -1,0 +1,21 @@
+{
+  "name": "parallel-life-local",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit",
+    "demo": "node demo.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "fastify": "5.12.10"
+  },
+  "devDependencies": {
+    "@types/emscripten": "1.41.6",
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  }
+}

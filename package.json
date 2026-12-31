@@ -1,0 +1,20 @@
+{
+  "name": "parallel-life",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "workspaces": ["app", "client"],
+  "scripts": {
+    "dev": "node tools/dev.ts",
+    "start": "npm start --workspace app",
+    "demo": "npm run demo --workspace app",
+    "check": "npm run check --workspaces && tsc --noEmit -p tools",
+    "test": "npm test --workspace app && node --test tools/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/emscripten": "1.41.6",
+    "lucide-static": "0.468.0",
+    "typescript": "6.0.3"
+  }
+}

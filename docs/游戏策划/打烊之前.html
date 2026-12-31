@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>打烊之前 · 如果也有后来</title>
+  <style>
+    :root { --ink: #254d45; --faint: #64776e; --paper: #fffaf0; --line: #deded0; --red: #a3412e; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; overflow: hidden; color: var(--ink); font: 16px/1.65 'PingFang SC','Microsoft YaHei',sans-serif; }
+    button, textarea { color: inherit; font: inherit; }
+    button { background: none; border: 0; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; cursor: pointer; padding: 0; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #ae4b34; outline-offset: 3px; }
+    button:disabled { opacity: .5; cursor: default; }
+    svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    main { position: fixed; inset: 0; overflow: hidden; background: #455e47; user-select: none; }
+    #room, #room > *, #thought { position: absolute; }
+    #room { transform-origin: 0 0; }
+    #room > img { width: 100%; height: 100%; pointer-events: none; }
+    .light { inset: 0; background: #ffea9d; mix-blend-mode: soft-light; animation: light 15s ease-in-out infinite alternate; clip-path: polygon(23% 6%,59% 6%,81% 100%,38% 100%); }
+    @keyframes light { from { opacity: .01; } to { opacity: .22; transform: skewX(2deg); } }
+    .leaves { inset: 7% 40% 54% 22%; clip-path: polygon(0 0,100% 0,100% 100%,51% 100%,51% 34%,0 34%); }
+    .leaves i { position: absolute; width: 2.1%; aspect-ratio: 1.85; background: #aab646; border-radius: 100% 0; box-shadow: inset 0 -2px #738934; animation: fall 14s linear infinite; opacity: 0; }
+    .leaves i:nth-child(2) { animation-delay: -7s; background: #efc55a; left: 8%; }
+    .leaves i:last-child { animation-delay: -3s; left: -35%; }
+    @keyframes fall {
+      0% { transform: translate(3100%,-250%) rotate(0deg); }
+      3%,36% { opacity: .92; }
+      12% { transform: translate(3660%,1400%) rotate(105deg); }
+      26% { transform: translate(3200%,3200%) rotate(-30deg); }
+      40%,100% { opacity: 0; transform: translate(3710%,5430%) rotate(160deg); }
+    }
+    #shadow { background: #4a231d66; border-radius: 50%; filter: blur(4px); }
+    #keeper { background: url('店员动作.png') no-repeat; background-size: 300% 200%; transform-origin: 0 0; }
+    #thought { border-radius: 21px; width: max-content; padding: 10px 16px; color: #443627; background: var(--paper); font-size: 16px; line-height: 1.5; text-wrap: balance; filter: drop-shadow(0 3px 4px #53291040); pointer-events: none; will-change: transform; }
+    #thought::after { content: ''; position: absolute; inset: calc(100% - 3px) -80px auto; height: var(--tail); background: var(--paper); clip-path: var(--curve); }
+    @media (max-width: 450px) { #thought { padding: 10px 12px; font-size: 15px; } }
+    #menu { position: fixed; top: max(18px,env(safe-area-inset-top)); right: max(18px,env(safe-area-inset-right)); width: 46px; height: 46px; color: var(--ink); background: var(--paper); border-radius: 50%; box-shadow: 0 2px 7px #43281740; }
+    #menu svg { width: 24px; height: 24px; }
+    dialog { width: min(358px,94%); height: 100%; max-width: none; max-height: none; padding: 0; border: none; margin: 0 0 0 auto; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+    dialog[open] { animation: slide .24s ease-out; }
+    @keyframes slide { from { transform: translateX(100%); } }
+    dialog::backdrop { background: #162a274a; }
+    header { background: var(--paper); position: sticky; top: 0; display: flex; align-items: center; gap: 4px; padding: max(18px,env(safe-area-inset-top)) 14px 14px; border-bottom: 1px solid var(--line); z-index: 1; }
+    h1 { font: 600 22px/1.5 'Songti SC','STSong',serif; margin: 0; flex: 1; }
+    #back[hidden] + h1 { margin-left: 12px; }
+    nav,section { padding: 8px 26px max(26px,env(safe-area-inset-bottom)); }
+    nav button { width: 100%; gap: 15px; justify-content: start; min-height: 70px; border-bottom: 1px solid var(--line); font-size: 17px; }
+    nav button svg:last-child { margin-left: auto; width: 17px; color: var(--faint); }
+    nav button:first-child svg:first-child { color: var(--red); }
+    label, article { display: block; padding-top: 20px; }
+    textarea { display: block; resize: vertical; width: 100%; padding: 12px; margin: 10px 0 0; background: #fffff9; border: 1px solid #bdc9b9; border-radius: 6px; }
+    .save { margin: 18px 0 0 auto; background: var(--ink); color: #fff; border-radius: 6px; padding: 0 22px; }
+    article { padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    article p { margin: 6px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+    article div { display: flex; align-items: center; gap: 8px; color: var(--faint); font-size: 13px; }
+    article strong { font-weight: 500; color: var(--red); }
+    article footer { display: flex; justify-content: end; margin: 4px -10px -10px 0; }
+    article footer svg { width: 17px; }
+    article footer button:last-child { color: var(--red); }
+    #warning { margin: 12px 26px; font-size: 14px; color: var(--red); }
+    @media (hover:hover) { button:not(:disabled):hover { color: var(--red); } #menu:hover, .save:not(:disabled):hover { background: #386458; color: white; } }
+    @media (prefers-reduced-motion: reduce) { *,dialog[open],.leaves i,.light { animation: none; } .light { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></symbol>
+      <symbol id="trash" viewBox="0 0 24 24"><path d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    </defs>
+  </svg>
+  <main aria-label="街角书店，打烊之前">
+    <div id="room">
+      <img src="微缩书店.png" alt="街角的小书店里，午后的光透过薄荷绿的玻璃门落在地板上。">
+      <div class="light"></div><div class="leaves"><i></i><i></i><i></i></div>
+      <div id="shadow"></div><div id="keeper" role="img"></div>
+    </div>
+    <div id="thought" hidden></div>
+  </main>
+  <button id="menu" aria-label="打开侧栏" title="打开侧栏" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+  <dialog id="drawer" aria-labelledby="title">
+    <header>
+      <button id="back" hidden aria-label="返回" title="返回"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <h1 id="title">今天的我</h1>
+      <button id="close" aria-label="收起侧栏" title="收起侧栏"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </header>
+    <p id="warning" hidden role="status">浏览器无法保存，改动仅在本次打开时有效。</p>
+    <nav id="home">
+      <button data-to="say"><svg viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4M2 10h4M2 14h4M2 18h4M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>说一句<svg><use href="#chevron"/></svg></button>
+      <button data-to="history"><svg viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>翻一翻<svg><use href="#chevron"/></svg></button>
+      <button data-to="profile"><svg viewBox="0 0 24 24"><path d="M16 2v2M17.915 22a6 6 0 0 0-12 0M8 2v2"/><circle cx="12" cy="12" r="4"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>人物档案<svg><use href="#chevron"/></svg></button>
+    </nav>
+    <section id="say" hidden>
+      <form id="write">
+        <label>今天的事<textarea id="note" rows="6" maxlength="2000" placeholder="今天……" required></textarea></label>
+        <button class="save" disabled>记下这句</button>
+      </form>
+    </section>
+    <section id="history" hidden></section>
+    <section id="profile" hidden>
+      <form id="about">
+        <label>关于我<textarea id="self" rows="6" maxlength="2000"></textarea></label>
+        <label>身边的人（选填）<textarea id="people" rows="4" maxlength="2000" placeholder="妈妈喜欢听越剧，做饭时常常哼上两句。"></textarea></label>
+        <button class="save">保存</button>
+      </form>
+    </section>
+  </dialog>
+  <template id="entry"><article><div><strong></strong><time></time></div><p></p><footer>
+    <button aria-label="修改" title="修改"><svg><use href="#pencil"/></svg></button>
+    <button aria-label="删除" title="删除"><svg><use href="#trash"/></svg></button>
+  </footer></article></template>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const drawer = $('#drawer'), note = $('#note'), thought = $('#thought');
+    const store = 'bookshop.sample.v1';
+    const data = { me: '我有点慢热，在一家小书店工作。听到喜欢的声音，我会拿手机录下来。', notes: [], scenes: [], start: Date.now() };
+    try { Object.assign(data, JSON.parse(localStorage.getItem(store))); }
+    catch { $('#warning').hidden = false; }
+    function persist() {
+      try { localStorage.setItem(store, JSON.stringify(data)); }
+      catch { $('#warning').hidden = false; }
+    }
+
+    const dateLabel = new Intl.DateTimeFormat('zh-CN', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+    let editing = null;
+    function showHistory() {
+      const list = $('#history');
+      list.replaceChildren();
+      for (const item of [...data.notes, ...data.scenes].sort((a,b) => b.time - a.time)) {
+        const row = $('#entry').content.cloneNode(true);
+        row.querySelector('time').textContent = dateLabel.format(item.time);
+        row.querySelector('p').textContent = item.text;
+        const byPlayer = !item.scene;
+        row.querySelector('strong').textContent = byPlayer ? '我记下的' : '画面里的他';
+        if (byPlayer) {
+          const [edit, remove] = row.querySelectorAll('button');
+          edit.onclick = () => view('say', item);
+          remove.onclick = () => {
+            if (!confirm('删除这条记录？')) return;
+            data.notes = data.notes.filter(n => n !== item);
+            persist();
+            showHistory();
+          };
+        } else row.querySelector('footer').remove();
+        list.append(row);
+      }
+    }
+    function view(page, item = null) {
+      editing = item;
+      const home = page === 'home';
+      for (const panel of drawer.querySelectorAll('nav, section')) panel.hidden = panel.id !== page;
+      $('#back').hidden = home;
+      $('#title').textContent = home ? '今天的我' : $(`[data-to=${page}]`).textContent;
+      if (page === 'say') {
+        note.value = item?.text ?? '';
+        $('#write button').textContent = item ? '保存修改' : '记下这句';
+        note.oninput();
+      }
+      if (page === 'profile') {
+        $('#self').value = data.me;
+        $('#people').value = data.people ?? '';
+      }
+      if (page === 'history') showHistory();
+      drawer.scrollTop = 0;
+      (home ? $('nav button') : $('#back')).focus({ preventScroll: true });
+    }
+    $('#menu').onclick = () => {
+      hideThought();
+      drawer.showModal();
+      view('home');
+    };
+    for (const btn of $('nav').children) btn.onclick = () => view(btn.dataset.to);
+    $('#close').onclick = () => drawer.close();
+    $('#back').onclick = () => view(editing ? 'history' : 'home');
+    drawer.onclick = e => { if (e.target === drawer && e.clientX < drawer.getBoundingClientRect().left) drawer.close(); };
+    drawer.onclose = () => { $('#menu').focus(); hideThought(); };
+    note.oninput = () => { $('#write button').disabled = !note.value.trim(); };
+    $('#write').onsubmit = e => {
+      e.preventDefault();
+      if (!note.value.trim()) return;
+      if (editing) editing.text = note.value.trim();
+      else data.notes.push({ time: Date.now(), text: note.value.trim() });
+      persist();
+      view('history');
+    };
+    $('#about').onsubmit = e => {
+      e.preventDefault();
+      data.me = $('#self').value.trim();
+      const people = $('#people').value.trim();
+      if (people) data.people = people;
+      else delete data.people;
+      persist();
+      view('home');
+    };
+
+    const room = $('#room'), keeper = $('#keeper'), shadow = $('#shadow');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+    const random = (min,max) => min + Math.random() * (max - min);
+    // Each 512px cell has its own stance and mouth position, measured from its top left.
+    const poses = [
+      { foot:273, sole:478, mouth:[314,132] }, { foot:251, sole:481, mouth:[294,131] },
+      { foot:238, sole:478, mouth:[268,129] }, { foot:258, sole:491, mouth:[288,150] },
+      { foot:230, sole:491, mouth:[278,126] }, { foot:235, sole:491, mouth:[269,130] }
+    ];
+    const thoughts = {
+      walk: ['咦，刚才要拿什么来着？','脚步放轻一点。'],
+      stand: ['太阳已经照到这儿了。','再待一会儿吧。','今天街上好安静。'],
+      read: ['这一页，好像读过了。','再看两行就好。','原来夹在这儿。'],
+      record: ['等风小一点。','这回，别碰到钥匙。','再录四秒吧。'],
+      listen: ['刚才那声，录进去了吗？','最后这一下，是钥匙吧。','连风声也录进去了。']
+    };
+    // The room follows a local clock. Opening the drawer never restarts the scene.
+    const routine = [
+      [7, .389, -1, 'record', '他在门边举起手机，想把黄铜门铃的声音留下来。'],
+      [5, .389, -1, 'listen', '他把手机贴在耳边，听了听刚才录下的声音。'],
+      [2, .389, 1, 'stand'], [4, .648, 1, 'walk'], [3, .648, 1, 'stand'],
+      [11, .648, 1, 'read', '他在书架旁翻开一本绿封面的书，停在了其中一页。'],
+      [2, .648, -1, 'stand'], [3, .455, -1, 'walk'],
+      [6, .455, 1, 'stand', '一小片阳光落到窗台上。他在那儿站了一会儿。'],
+      [9, .455, 1, 'read', '他走到窗边，借着光又看了几行。'],
+      [1.5, .455, -1, 'stand'], [3.5, .229, -1, 'walk'], [4, .229, -1, 'stand'],
+      [6, .229, 1, 'listen', '他在柜台边又听了一遍手机里的录音。'],
+      [2.5, .389, 1, 'walk'], [2, .389, -1, 'stand']
+    ];
+    const period = routine.reduce((sum, step) => sum + step[0], 0);
+    let previous, W, H, w, h, size, offsetY;
+    function layout() {
+      W = $('main').clientWidth; H = $('main').clientHeight;
+      h = Math.max(H, Math.min(W / 1.5, H * 1.48)); w = Math.max(W, h * 1.5);
+      offsetY = (H - h) * .58;
+      size = Math.min(h * .41, W * .85, H * .51);
+      room.style.width = w + 'px'; room.style.height = h + 'px';
+      keeper.style.width = keeper.style.height = size + 'px';
+      shadow.style.width = size * .46 + 'px'; shadow.style.height = size * .058 + 'px';
+    }
+    function remember(text) {
+      const now = new Date();
+      if (data.scenes.some(s => s.text === text && new Date(s.time).toDateString() === now.toDateString())) return;
+      data.scenes.unshift({ scene:true, time:now.valueOf(), text });
+      data.scenes.length = Math.min(30, data.scenes.length);
+      persist();
+    }
+    let next = performance.now() + random(3800, 17600), born = 0, lastLine = '', lifetime;
+    function hideThought() {
+      thought.hidden = true;
+      next = performance.now() + random(11500, 34500);
+    }
+    function speak(now, action, mouthX, mouthY, facing, remaining) {
+      if (drawer.open || document.hidden) return;
+      if (thought.hidden) {
+        if (now < next) return;
+        if (remaining < 2.7) { next = now + random(700, 2200); return; }
+        if (Math.random() < .2) return hideThought();
+        const lines = thoughts[action].filter(line => line !== lastLine);
+        lastLine = lines[Math.floor(Math.random() * lines.length)];
+        thought.textContent = lastLine;
+        thought.hidden = false;
+        born = now; lifetime = Math.min(random(3400, 4900), remaining * 1000 - 100);
+      }
+      const age = now - born;
+      if (age >= lifetime) return hideThought();
+      const visible = still.matches ? 1 : Math.min(1, age / 320, (lifetime - age) / 460);
+      // Leave room for the glasses, the bowed head when reading, and the raised phone.
+      const gap = size * (action === 'read' ? .13 : .072) + 6;
+      const space = (facing > 0 ? W - mouthX : mouthX) - gap - 10;
+      thought.style.maxWidth = clamp(space, 91, 220) + 'px';
+      const width = thought.offsetWidth, height = thought.offsetHeight;
+      const x = clamp(mouthX + facing * gap - (facing < 0 ? width : 0), 10, W - width - 10);
+      const above = action === 'record' ? Math.max(35, size * .12) : 32;
+      const y = Math.max(8, mouthY - above - height);
+      const tip = 80 + mouthX + facing * (size * .056 + 3) - x;
+      const base = 80 + (facing > 0 ? 23 : width - 23);
+      const length = mouthY - y - height;
+      thought.style.setProperty('--tail', length + 'px');
+      thought.style.setProperty('--curve', `path('M ${base-9*facing} 0 Q ${base-13*facing} ${length*.68} ${tip} ${length} Q ${base+4*facing} ${length*.77} ${base+10*facing} 0 Z')`);
+      thought.style.opacity = visible;
+      thought.style.transform = `translate(${x}px,${y + (1-visible)*5}px)`;
+    }
+    function draw(now) {
+      let t = Math.max(0, Date.now() - data.start) / 1000 % period;
+      let i = 0;
+      while (t >= routine[i][0]) t -= routine[i++][0];
+      const [duration, target, facing, action, text] = routine[i];
+      const moving = action === 'walk', gentle = still.matches;
+      if (i !== previous) {
+        previous = i;
+        keeper.ariaLabel = text || (moving ? '店员在书店里走动。' : '店员停了下来。');
+        if (text) remember(text);
+      }
+      const from = moving ? routine[i-1][1] : target;
+      const pos = from + (target - from) * (gentle ? 0 : t / duration);
+      const camera = clamp(pos * w - W/2, 0, w-W);
+      const step = t * 2.6;
+      const frame = moving && !gentle ? [0,1,2,1][Math.floor(step * 2) % 4] : ({ read:3, record:4, listen:5 })[action] ?? 1;
+      const pose = poses[frame];
+      const breath = gentle ? 1 : 1 + .006 * Math.sin(now / 640);
+      const bounce = moving && !gentle ? .018 * size * Math.sin(step * Math.PI)**2 : 0;
+      const foot = pos * w, floor = h * .783;
+      const x = foot - facing * pose.foot * size / 512;
+      const y = floor - pose.sole * size * breath / 512 - bounce;
+      room.style.transform = `translate(${ -camera }px,${offsetY}px)`;
+      keeper.style.backgroundPosition = `${frame%3*50}% ${frame >= 3 ? 100 : 0}%`;
+      keeper.style.transform = `translate(${x}px,${y}px) scale(${facing},${breath})`;
+      shadow.style.transform = `translate(${foot - size*.23}px,${floor - size*.04}px)`;
+      speak(now, action, x + facing * pose.mouth[0] * size / 512 - camera,
+        y + pose.mouth[1] * size * breath / 512 + offsetY, facing, duration - t);
+    }
+    let lastDraw = -Infinity;
+    function tick(now) {
+      if (now - lastDraw >= (still.matches ? 200 : 32)) { draw(now); lastDraw = now; }
+      requestAnimationFrame(tick);
+    }
+    addEventListener('resize', layout);
+    document.addEventListener('visibilitychange', hideThought);
+    layout();
+    requestAnimationFrame(tick);
+  </script>
+  <!-- Lucide: Menu, X, ChevronLeft, ChevronRight, NotebookPen, BookOpen, ContactRound, Pencil, Trash2. ISC License.
+  Copyright (c) 2026 Lucide Icons and Contributors
+  Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  Feather: Menu, X, ChevronLeft, ChevronRight, BookOpen, Trash2. MIT License. Copyright (c) 2013-present Cole Bemis
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. -->
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "parallel-life-trial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node run.js", "week": "node run.js --week", "test": "node --test trial.test.js" },
+  "dependencies": { "@electric-sql/pglite": "0.3.14" }
+}
